@@ -1,0 +1,34 @@
+# 构建产物
+target/
+build/
+out/
+*.class
+*.war
+*.ear
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# 日志与临时文件
+logs/
+*.log
+*.tmp
+hs_err_pid*
+replay_pid*
+
+# 本地环境
+*.local.yml
+application-local.yml
+.DS_Store
+Thumbs.db
+
+# 上传目录（运行时生成）
+uploadPath/
