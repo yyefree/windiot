@@ -5,7 +5,7 @@
 		<title>电量统计</title>
 		<script src="/js/jquery-2.0.0.min.js" type="text/javascript" charset="utf-8"></script>
 		<th:block th:include="include :: header('百度ECharts')" />
-    <script src="https://cdn.bootcss.com/echarts/4.4.0-rc.1/echarts.min.js"></script>
+    <script th:src="@{/js/echarts.min.js}"></script>
 	</head>
 	<body>
 	<th:block th:include="include :: datatotal" />

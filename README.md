@@ -27,7 +27,7 @@
 | 后端框架 | Spring Boot 2.1.1、Apache Shiro 1.4.1、MyBatis 1.3.2 + PageHelper |
 | 数据源 | Druid 1.1.14（多数据源，从库默认关闭） |
 | 视图 | Thymeleaf、Bootstrap、jQuery |
-| 图表与地图 | ECharts、百度地图离线 API |
+| 图表与地图 | ECharts 4.1.2（本地）、百度地图离线 API（本地瓦片） |
 | 构建 | Maven 多模块，打包为可执行 jar |
 
 ## 目录结构
@@ -95,11 +95,18 @@ Windows 可直接运行 `bin/package.bat`、`bin/run.bat`；Linux 使用 `./pack
 - `doc/风电监控系统.doc`：需求与设计说明（系统设计原则、数据设计、菜单设计、功能说明）。
 - `doc/windData.pdm`：PowerDesigner 数据库模型。
 - `doc/若依环境使用手册.docx`：若依脚手架的使用说明。
+- `docs/code-review.md`：代码审查记录（问题分级、已修复项、待处理项与改法）。
 
-## 说明
+## 已知问题
 
-- 项目定型于 2020 年，依赖版本较旧（Spring Boot 2.1、Shiro 1.4.1、fastjson 1.2.47），迁移到新环境前建议先升级存在已知漏洞的组件。
-- 后台默认开启演示模式（`ruoyi.demoEnabled: true`）与 Druid 监控页，生产部署请关闭并修改默认口令。
+- 前端依赖已全部本地化（ECharts、百度地图、jQuery、bootstrap-select），无需外网即可渲染，适合内网部署。
+- 项目定型于 2020 年，依赖偏旧：Spring Boot 2.1.1、Shiro 1.4.1、fastjson 1.2.47 均存在公开漏洞或已停止维护，迁移环境前建议先升级。
+- `/druid/**` 在 Shiro 中放行且监控台未设口令，任何人都能打开 Druid 控制台；生产环境务必配置账号或限制访问来源。
+- 口令存储为单轮 MD5（用户名 + 口令 + 盐），不适合生产直接沿用。
+- 演示模式 `ruoyi.demoEnabled: true` 与 Swagger 默认开启，上线前关闭。
+- 上传目录与日志路径写死为 `D:/ruoyi/uploadPath`、`D:/java_project/*.log`，换机器需同步修改。
+
+完整清单和修复建议见 `docs/code-review.md`。
 
 ## 许可
 

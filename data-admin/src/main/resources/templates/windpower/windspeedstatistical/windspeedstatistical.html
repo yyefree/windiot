@@ -3,7 +3,7 @@
 	xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
 <head>
 <th:block th:include="include :: header('百度ECharts')" />
-<script src="https://cdn.bootcss.com/echarts/4.4.0-rc.1/echarts.min.js"></script>
+<script th:src="@{/js/echarts.min.js}"></script>
 <style type="text/css">
 .echarts {
 	height: 331.6px;

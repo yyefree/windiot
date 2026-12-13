@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
 <head>
-	<th:block th:include="include :: header('±í¸ñÊı¾İ»ã×Ü')" />
+	<th:block th:include="include :: header('è¡¨æ ¼æ•°æ®æ±‡æ€»')" />
 </head>
 <body class="gray-bg">
      <div class="container-div">
@@ -29,49 +29,49 @@
 		        },
 				{
 					field : 'userId', 
-					title : 'ÓÃ»§ID'
+					title : 'ç”¨æˆ·ID'
 				},
 				{
 					field : 'userCode', 
-					title : 'ÓÃ»§±àºÅ'
+					title : 'ç”¨æˆ·ç¼–å·'
 				},
 				{
 					field : 'userName', 
-					title : 'ÓÃ»§ĞÕÃû'
+					title : 'ç”¨æˆ·å§“å'
 				},
 				{
 					field : 'userPhone', 
-					title : 'ÓÃ»§ÊÖ»ú'
+					title : 'ç”¨æˆ·æ‰‹æœº'
 				},
 				{
 					field : 'userEmail', 
-					title : 'ÓÃ»§ÓÊÏä'
+					title : 'ç”¨æˆ·é‚®ç®±'
 				},
 				{
 				    field : 'userBalance',
-				    title : 'ÓÃ»§Óà¶î',
+				    title : 'ç”¨æˆ·ä½™é¢',
 				    footerFormatter:function (value) {
 				    	var sumBalance = 0;
 				        for (var i in value) {
 				        	sumBalance += parseFloat(value[i].userBalance);
 				        }
-				        return "×Ü½ğ¶î£º" + sumBalance;
+				        return "æ€»é‡‘é¢ï¼š" + sumBalance;
 				    }
 				},
 				{
                     field: 'status',
-                    title: 'ÓÃ»§×´Ì¬',
+                    title: 'ç”¨æˆ·çŠ¶æ€',
                     formatter: function(value, row, index) {
                     	return $.table.selectDictLabel(datas, value);
                     }
                 },
 		        {
-		            title: '²Ù×÷',
+		            title: 'æ“ä½œ',
 		            align: 'center',
 		            formatter: function(value, row, index) {
 		            	var actions = [];
-		            	actions.push('<a class="btn btn-success btn-xs" href="#"><i class="fa fa-edit"></i>±à¼­</a> ');
-                        actions.push('<a class="btn btn-danger btn-xs" href="#"><i class="fa fa-remove"></i>É¾³ı</a>');
+		            	actions.push('<a class="btn btn-success btn-xs" href="#"><i class="fa fa-edit"></i>ç¼–è¾‘</a> ');
+                        actions.push('<a class="btn btn-danger btn-xs" href="#"><i class="fa fa-remove"></i>åˆ é™¤</a>');
 						return actions.join('');
 		            }
 		        }]

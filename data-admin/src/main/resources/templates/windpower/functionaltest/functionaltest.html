@@ -4,14 +4,14 @@
 <head>
 <th:block th:include="include :: header('选项卡 & 面板')" />
 <!-- Latest compiled and minified CSS -->
-<script src="https://cdn.bootcss.com/jquery/3.4.1/jquery.min.js"></script>
-<link rel="stylesheet" href="https://cdn.bootcss.com/bootstrap-select/2.0.0-beta1/css/bootstrap-select.min.css">
+<script th:src="@{/js/jquery.min.js}"></script>
+<link rel="stylesheet" th:href="@{/ajax/libs/bootstrap-select/bootstrap-select.css}">
 
 <!-- Latest compiled and minified JavaScript -->
-<script src="https://cdn.bootcss.com/bootstrap-select/2.0.0-beta1/js/bootstrap-select.min.js"></script>
+<script th:src="@{/ajax/libs/bootstrap-select/bootstrap-select.js}"></script>
 
-<!-- (Optional) Latest compiled and minified JavaScript translation files -->
-<script src="https://cdn.bootcss.com/bootstrap-select/2.0.0-beta1/js/i18n/defaults-cs_CZ.min.js"></script>
+<!-- 国际化语言包可选，此处不使用 -->
+
 
 </head>
 <style type="text/css">
